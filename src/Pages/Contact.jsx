@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { API } from '../api'
 import '../css/ContactUs.css'
 
 const Contact = () => {
@@ -17,18 +18,22 @@ const Contact = () => {
     })
   }
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-
-    alert('Thank you for your message! 💗')
-
-    setMessage({
-      name: '',
-      email: '',
-      subject: '',
-      feedback: ''
+const handleSubmit = async (e) => {
+  e.preventDefault()
+  try {
+    const res = await fetch(`${API}/messages`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(message),
     })
+    const data = await res.json()
+    if (!res.ok) return alert(data.error)
+    alert('Thank you for your message! 💗')
+    setMessage({ name: '', email: '', subject: '', feedback: '' })
+  } catch {
+    alert('Server is not responding')
   }
+}
 
   return (
     <div className="contact-page">

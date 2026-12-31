@@ -10,6 +10,7 @@ export default function Navbar() {
       </Link>
 
       <div className="navbar-links">
+        <Link to="/Login">Login</Link>
         <Link to="/">Home</Link>
         <Link to="/Menu">Menu</Link>
         <Link to="/About">About</Link>

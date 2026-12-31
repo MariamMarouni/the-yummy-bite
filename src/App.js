@@ -5,7 +5,7 @@ import OrderNow from './Pages/OrderNow';
 import Cart from './Pages/Cart';
 import About from './Pages/About';
 import Contact from './Pages/Contact';
-
+import Login from './Pages/Login';
 import { CartProvider } from './Context/CartContext';
 
 import NavBar from './Components/NavBar';
@@ -17,6 +17,7 @@ function App() {
     <Router>
       <NavBar />
       <Routes>
+        <Route path='/Login' element={<Login/>}/>
         <Route path="/" element={<Home />} />
         <Route path="/Menu" element={<Menu />} />
         <Route path="/About" element={<About />} />

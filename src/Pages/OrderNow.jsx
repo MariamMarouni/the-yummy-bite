@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useCart } from '../Context/CartContext'
+import { API } from '../api'
 import '../css/OrderNow.css'
 
 const OrderNow = () => {
@@ -7,9 +8,9 @@ const OrderNow = () => {
   const { cart, subtotal, clearCart } = useCart()
 
   const [submitted, setSubmitted] = useState(false)
-
+  const [error,setError]=useState('')
   const [customer, setCustomer] = useState({
-    name: '',
+    name: localStorage.getItem('name')||'',
     phone: '',
     location: '',
     additionalRequests: ''
@@ -24,13 +25,37 @@ const OrderNow = () => {
 /*name could be name of phone nb or location,value is the value of name or phone or .... */
  
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
+ const handleSubmit = async (e) => {
+  e.preventDefault()
+  setError('')
+  const token = localStorage.getItem('token')
+  if (!token) return setError('Please log in first')
 
+  try {
+    const res = await fetch(`${API}/orders`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,   // l "bita2a"
+      },
+      body: JSON.stringify({
+        phone: customer.phone,
+        location: customer.location,
+        additionalRequests: customer.additionalRequests,
+        items: cart.map((i) => ({
+          productId: i.id, sizeName: i.sizeName, quantity: i.quantity,
+        })),
+      }),
+    })
+    const data = await res.json()
+    if (!res.ok) return setError(data.error)
     setSubmitted(true)
     clearCart()
+  } catch {
+    setError('Server is not responding')
   }
-/*when i click submit order e.preventDefault() to prevent Reload*/
+}
+
  
 if (submitted) {
     return (
@@ -139,7 +164,7 @@ if (submitted) {
            onChange={handleChange}
           placeholder="Example: Chocolate filling, strawberry topping, extra cream..."
          />
-
+        {Error && <p>{error}</p>}
         <button type="submit" disabled={cart.length === 0}>
           Place My Order 💗
         </button>
