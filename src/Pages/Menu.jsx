@@ -1,12 +1,32 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { cakes } from '../Data/cakes'
+import { useEffect } from 'react'
+import { API } from '../api'
 import { useCart } from '../Context/CartContext'
 import '../css/Menu.css'
 
 const Menu = () => {
+ const [picked, setPicked] = useState({})
+ const [cakes, setCakes] = useState([])
+ const [error, setError] = useState('')
 
-  const [picked, setPicked] = useState({})
+ useEffect(() => {
+  fetch(`${API}/products`)
+    .then((res) => {
+      if (!res.ok) throw new Error()
+      return res.json()
+    })
+    .then((data) =>
+      setCakes(data.map((c) => ({
+        ...c,
+        image: `${API}/uploads/${c.image}`,   // link l soura
+        sizes: c.sizes.map((s) => ({ ...s, price: Number(s.price) })),
+      })))
+    )
+    .catch(() => setError('Could not load the menu'))
+}, [])
+
+
 
   const { addToCart, cart } = useCart()
 //addToCart is function to add product to my cart,cart is array contains he product in my cart
@@ -34,7 +54,7 @@ const Menu = () => {
       <Link to="/Cart" className="btn-explore">
         🛒 My Cart ({cartCount})
       </Link>
-
+      {error && <p>{error}</p>}
       <div className="cake-list">
 
         {cakes.map((cake) => {

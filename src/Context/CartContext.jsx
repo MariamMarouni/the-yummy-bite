@@ -1,5 +1,5 @@
 //createContext is a function that creates a commoncontext object.I can put all the cakes information in the cart.
-//useContact is used to access the context value in any componemt.
+//useContaxt is used to access the context value in any componemt.
 import { createContext, useContext, useState } from 'react'
 
 
@@ -55,7 +55,7 @@ export const CartProvider = ({ children }) => {
   const updateQuantity = (cartItemId, newQuantity) => {
 
     if (newQuantity < 1) return
-
+  //to prevent the product quantity from going below 1
     setCart(prev =>
       prev.map(item =>
         item.cartItemId === cartItemId
@@ -71,7 +71,7 @@ export const CartProvider = ({ children }) => {
       prev.filter(item => item.cartItemId !== cartItemId)
     )
   }
-/* filter function is used to create a new array that contains only the items that do not match the specified cartItemId,if == it will remove that item. */
+/* filter function is used to create a new array that contains only the items that do not match the specified cartItemId,if === it will remove that item. */
  
 
   // Calculate subtotal
