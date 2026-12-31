@@ -4,10 +4,13 @@ import db from "./config.js";
 import multer from "multer";
 import path from "path";
 import fs from "fs";
+import router,{requireAdmin,requireAuth} from "./auth.js";
 
 const app = express();           // 3mel l server
 app.use(cors());
 app.use(express.json());         // 2ra JSON
+app.use(router);
+
 fs.mkdirSync("uploads", { recursive: true });   // folder lal suwar
 app.use("/uploads", express.static("uploads")); // ta tben l soura
 
@@ -62,7 +65,7 @@ app.get("/products", (req, res) => {
   });
 });
 
-app.post("/products", upload.single("image"), (req, res) => {
+app.post("/products",requireAuth,requireAdmin, upload.single("image"), (req, res) => {
   const { name, description } = req.body || {};
   const sizes = readSizes(req.body?.sizes);
   if (!name || !sizes || !req.file)
@@ -75,7 +78,7 @@ app.post("/products", upload.single("image"), (req, res) => {
     });
 });
 
-app.put("/products/:id", upload.single("image"), (req, res) => {
+app.put("/products/:id",requireAuth,requireAdmin, upload.single("image"), (req, res) => {
   const { id } = req.params;
   const { name, description } = req.body || {};
   const sizes = readSizes(req.body?.sizes);
@@ -95,7 +98,7 @@ app.put("/products/:id", upload.single("image"), (req, res) => {
     });
 });
 
-app.delete("/products/:id", (req, res) => {
+app.delete("/products/:id",requireAuth,requireAdmin, (req, res) => {
   db.query("DELETE FROM products WHERE id=?", [req.params.id], (err, data) => {
     if (err) return res.status(500).json({ error: err.sqlMessage });
     if (data.affectedRows === 0) return res.status(404).json({ error: "Not found" });
