@@ -28,7 +28,7 @@ const Login = () => {
       localStorage.setItem('token', data.token)
       localStorage.setItem('role', data.role)
       localStorage.setItem('name',data.name)
-      navigate("/Menu")
+      navigate(data.role==='admin' ? '/Admin' :'/Menu')
     } catch {
       setMsg('Server is not responding')
     }

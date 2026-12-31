@@ -6,6 +6,7 @@ import Cart from './Pages/Cart';
 import About from './Pages/About';
 import Contact from './Pages/Contact';
 import Login from './Pages/Login';
+import Admin from './Pages/Admin';
 import { CartProvider } from './Context/CartContext';
 
 import NavBar from './Components/NavBar';
@@ -24,6 +25,7 @@ function App() {
         <Route path='/Contact' element={<Contact/>}/>
         <Route path='/Cart' element={<Cart/>} />
         <Route path="/OrderNow" element={<OrderNow />} />
+        <Route path='Admin' element={<Admin />} />
       </Routes>
       <Footer />
     </Router>
