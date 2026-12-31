@@ -5,11 +5,14 @@ import multer from "multer";
 import path from "path";
 import fs from "fs";
 import router,{requireAdmin,requireAuth} from "./auth.js";
+import orders from "./orders.js";
 
 const app = express();           // 3mel l server
 app.use(cors());
 app.use(express.json());         // 2ra JSON
 app.use(router);
+app.use(orders);
+
 
 fs.mkdirSync("uploads", { recursive: true });   // folder lal suwar
 app.use("/uploads", express.static("uploads")); // ta tben l soura
